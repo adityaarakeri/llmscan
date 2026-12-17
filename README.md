@@ -90,6 +90,12 @@ pipx install uv
 
 Pulling a 15-40 GB GGUF only to watch your runtime spill into swap or crash with OOM wastes time and bandwidth. `llmscan` probes your CPU, RAM, and GPUs (single or multi-GPU) in under a second, then scores 45 bundled models across 12 families against your actual inference backend (`llama.cpp`, Ollama, or MLX).
 
+- **Multi-vendor hardware detection:** NVIDIA (`nvidia-smi`), AMD ROCm (`rocm-smi`), Intel Arc (`xpu-smi`/`clinfo`), Apple Silicon unified memory, Windows adapters, multi-GPU setups, and CPU-only machines.
+- **Backend-aware fit scoring:** Rates every model `great`, `ok`, `tight`, or `no` with reason codes (`vram -22%`, `multi-gpu`, `cpu-only`, `partial offload`) adjusted for `llama-cpp`, `ollama`, or `mlx`.
+- **45 bundled models + Hugging Face GGUFs:** Covers Llama, Qwen, Mistral, Gemma, DeepSeek, Phi, CodeLlama, and StarCoder, plus `search` and `add` with auto-computed VRAM across 25 quantizations (`IQ1_S`–`IQ4_NL`, `Q2_K`–`F16`).
+- **Ollama & catalog tooling:** Marks locally available Ollama models (`--running`), merges custom JSON catalogs, and diffs/syncs remote catalog updates (`catalog update`).
+- **Scriptable & CI-ready:** Outputs `--json` or `--csv`, strips ANSI with `--plain`/`--no-color`, diagnoses missing vendor tools with `doctor`, and ships `bash`/`zsh`/`fish` completions.
+
 ## Commands
 
 Both `llmscan` and the short alias `llmc` invoke the same CLI.
